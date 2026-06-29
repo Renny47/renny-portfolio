@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renny Joel Báez López — Backend Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --panel:#101A2E;
+    --panel-2:#0D1729;
+    --border:#1E2A42;
+    --text:#F2F5FA;
+    --text-soft:#8AA0C2;
+    --text-dim:#5A6E8F;
+    --teal:#2FD3C6;
+    --blue:#3E8BFF;
+    --radius:10px;
+    --maxw:1120px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* background grid texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 3px rgba(47,211,198,0.15);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.4;}
+  }
+  .navlinks{display:flex; gap:32px; font-size:13.5px;}
+  .navlinks a{
+    color:var(--text-soft);
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+    transition:color 0.2s;
+    position:relative;
+  }
+  .navlinks a:hover{color:var(--teal);}
+  .navlinks a::before{content:"";}
+  .navtoggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .navtoggle span{width:22px; height:2px; background:var(--text);}
+
+  @media (max-width:780px){
+    .navlinks{
+      position:absolute; top:68px; left:0; right:0;
+      background:var(--panel);
+      border-bottom:1px solid var(--border);
+      flex-direction:column; gap:0;
+      max-height:0; overflow:hidden;
+      transition:max-height 0.3s ease;
+    }
+    .navlinks.open{max-height:340px;}
+    .navlinks a{padding:16px 28px; border-bottom:1px solid var(--border);}
+    .navtoggle{display:flex;}
+  }
+
+  section{position:relative; z-index:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:120px; padding-bottom:80px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+  }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.06em;
+    color:var(--teal);
+    background:rgba(47,211,198,0.08);
+    border:1px solid rgba(47,211,198,0.25);
+    padding:6px 12px; border-radius:20px;
+    margin-bottom:24px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%; background:var(--teal); animation:pulse 2.4s ease-in-out infinite;}
+
+  h1.name{
+    font-size:clamp(34px, 5vw, 54px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+    margin-bottom:14px;
+  }
+  .role{
+    font-size:clamp(17px, 2vw, 21px);
+    color:var(--text-soft);
+    font-weight:500;
+    margin-bottom:22px;
+  }
+  .role .accent{color:var(--blue);}
+
+  .lede{
+    color:var(--text-soft);
+    max-width:520px;
+    font-size:15.5px;
+    margin-bottom:34px;
+  }
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    padding:13px 22px;
+    border-radius:6px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary{
+    background:var(--teal);
+    color:#06231F;
+    font-weight:600;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(47,211,198,0.25);}
+  .btn-ghost{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-2px);}
+
+  /* console panel */
+  .console{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .console-head{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 16px;
+    border-bottom:1px solid var(--border);
+    background:var(--panel-2);
+  }
+  .console-head span{width:10px; height:10px; border-radius:50%;}
+  .console-head .c1{background:#FF5F57;}
+  .console-head .c2{background:#FEBC2E;}
+  .console-head .c3{background:#28C840;}
+  .console-head .title{
+    margin-left:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dim);
+  }
+  .console-body{
+    padding:22px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    min-height:230px;
+    color:var(--text-soft);
+    white-space:pre-wrap;
+  }
+  .console-body .prompt{color:var(--blue);}
+  .console-body .ok{color:var(--teal);}
+  .console-body .line{opacity:0; animation:appear 0.3s forwards;}
+  @keyframes appear{to{opacity:1;}}
+  .caret{
+    display:inline-block; width:7px; height:14px; background:var(--teal);
+    animation:blink 1s steps(1) infinite; vertical-align:middle; margin-left:2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.12em;
+    color:var(--blue);
+    margin-bottom:10px;
+  }
+  .eyebrow::before{content:"// ";}
+  .sec-title{
+    font-size:clamp(26px, 3.4vw, 36px);
+    font-weight:700;
+    margin-bottom:46px;
+  }
+
+  .reveal{
+    opacity:0; transform:translateY(18px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about{padding:120px 0;}
+  .about-grid{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:54px; align-items:start;
+  }
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about p{color:var(--text-soft); margin-bottom:18px; font-size:15.5px;}
+  .about strong{color:var(--text); font-weight:600;}
+
+  .spec-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .spec-card .head{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--text-dim);
+    border-bottom:1px solid var(--border);
+    padding-bottom:14px; margin-bottom:14px;
+    letter-spacing:0.06em;
+  }
+  .spec-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--border);
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row .k{color:var(--text-dim);}
+  .spec-row .v{color:var(--text); text-align:right;}
+  .spec-row .v.on{color:var(--teal);}
+
+  /* ---------- SKILLS ---------- */
+  .skills{padding:100px 0;}
+  .skill-cat{margin-bottom:38px;}
+  .skill-cat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.1em;
+    color:var(--text-dim);
+    margin-bottom:14px;
+  }
+  .skill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .skill-chip{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:9px 14px;
+    font-size:13.5px;
+    transition:border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover{border-color:var(--teal); transform:translateY(-2px);}
+  .skill-chip .led{width:6px; height:6px; border-radius:50%; background:var(--teal); flex-shrink:0;}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{padding:100px 0;}
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    margin-bottom:22px;
+    display:grid; grid-template-columns:1fr auto; gap:20px; align-items:start;
+  }
+  @media (max-width:700px){.project-card{grid-template-columns:1fr;}}
+  .project-top{display:flex; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap;}
+  .project-name{font-size:19px; font-weight:600;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.04em;
+    padding:3px 9px; border-radius:20px;
+    background:rgba(47,211,198,0.1);
+    color:var(--teal);
+    border:1px solid rgba(47,211,198,0.25);
+  }
+  .project-desc{color:var(--text-soft); font-size:14.5px; max-width:560px; margin-bottom:14px;}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .stack-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--text-soft);
+    border:1px solid var(--border);
+    padding:4px 10px; border-radius:5px;
+  }
+  .project-link{
+    align-self:start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--blue);
+    border:1px solid var(--border);
+    padding:9px 16px; border-radius:6px;
+    white-space:nowrap;
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .project-link:hover{border-color:var(--blue);}
+
+  .more-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--text-dim);
+    margin-top:8px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:100px 0 120px;}
+  .contact-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:54px;
+  }
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info p{color:var(--text-soft); margin-bottom:24px; max-width:380px; font-size:15px;}
+  .social-list{display:flex; flex-direction:column; gap:14px;}
+  .social-item{
+    display:flex; align-items:center; gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    color:var(--text-soft);
+    transition:color 0.2s;
+  }
+  .social-item:hover{color:var(--teal);}
+  .social-item .ic{
+    width:34px; height:34px; border-radius:7px;
+    background:var(--panel); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  form.console-form{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block; font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--text-dim); margin-bottom:7px; letter-spacing:0.05em;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:11px 13px;
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    outline:none;
+    transition:border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--teal);}
+  .field textarea{resize:vertical; min-height:90px;}
+  .submit-btn{
+    width:100%;
+    background:var(--teal);
+    color:#06231F;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:13.5px;
+    padding:13px;
+    border:none; border-radius:6px;
+    cursor:pointer;
+    transition:transform 0.15s;
+  }
+  .submit-btn:hover{transform:translateY(-2px);}
+  .form-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--text-dim); margin-top:10px;
+  }
+
+  footer{
+    border-top:1px solid var(--border);
+    padding:26px 0;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>RJBL</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span>STATUS: DISPONIBLE PARA PROYECTOS</div>
+      <h1 class="name">Renny Joel Báez López</h1>
+      <div class="role">Backend Specialist · <span class="accent">Soluciones Java &amp; Cloud</span></div>
+      <p class="lede">
+        Construyo y mantengo servicios backend confiables para banca y sistemas críticos.
+        Especializado en Java, Spring Boot y bases de datos Oracle, con infraestructura
+        cloud-native en AWS y Kubernetes.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Ver proyectos →</a>
+        <a href="#contact" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-head">
+        <span class="c1"></span><span class="c2"></span><span class="c3"></span>
+        <span class="title">~/renny — zsh</span>
+      </div>
+      <div class="console-body" id="bootConsole"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">Quién soy</div>
+      <h2 class="sec-title">Sobre mí</h2>
+      <p>
+        Soy desarrollador backend con experiencia en sistemas <strong>financieros</strong>,
+        <strong>médicos</strong> y de gestión. Me apasiona resolver problemas y escribir
+        código limpio y escalable, especialmente en proyectos grandes donde el diseño de
+        la arquitectura importa.
+      </p>
+      <p>
+        He trabajado con prácticamente todo el ecosistema Java — Spring, Spring MVC,
+        Spring Security, Spring Boot, Hibernate — y con bases de datos Oracle a nivel
+        profesional (PL/SQL, ORDS, Oracle Cloud), además de AWS y Kubernetes para
+        infraestructura cloud-native.
+      </p>
+      <p>
+        Actualmente trabajo en el sector bancario, manteniendo servicios backend en un
+        entorno donde la seguridad y la disponibilidad son críticas.
+      </p>
+    </div>
+
+    <div class="spec-card reveal">
+      <div class="head">SYSTEM_INFO</div>
+      <div class="spec-row"><span class="k">role</span><span class="v">Backend Specialist</span></div>
+      <div class="spec-row"><span class="k">focus</span><span class="v">Java · Spring Boot · Oracle</span></div>
+      <div class="spec-row"><span class="k">cloud</span><span class="v">AWS · Oracle Cloud</span></div>
+      <div class="spec-row"><span class="k">location</span><span class="v">Santo Domingo, RD</span></div>
+      <div class="spec-row"><span class="k">status</span><span class="v on">● online — open to projects</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Stack</div>
+    <h2 class="sec-title reveal">Servicios activos</h2>
+
+    <div class="skill-cat reveal">
+      <div class="skill-cat-label">RUNTIME</div>
+      <div class="skill-row">
+        <div class="skill-chip"><span class="led"></span>Java 8 SE/EE</div>
+        <div class="skill-chip"><span class="led"></span>Java 11 EE</div>
+        <div class="skill-chip"><span class="led"></span>Java 17 EE</div>
+        <div class="skill-chip"><span class="led"></span>UNIX / Linux Ubuntu</div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <div class="skill-cat-label">FRAMEWORK</div>
+      <div class="skill-row">
+        <div class="skill-chip"><span class="led"></span>Spring Boot</div>
+        <div class="skill-chip"><span class="led"></span>Spring MVC</div>
+        <div class="skill-chip"><span class="led"></span>Spring Security</div>
+        <div class="skill-chip"><span class="led"></span>Spring Web Services</div>
+        <div class="skill-chip"><span class="led"></span>Hibernate</div>
+        <div class="skill-chip"><span class="led"></span>Angular</div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <div class="skill-cat-label">DATABASE</div>
+      <div class="skill-row">
+        <div class="skill-chip"><span class="led"></span>Oracle Database</div>
+        <div class="skill-chip"><span class="led"></span>PL/SQL</div>
+        <div class="skill-chip"><span class="led"></span>ORDS</div>
+        <div class="skill-chip"><span class="led"></span>MySQL</div>
+        <div class="skill-chip"><span class="led"></span>PostgreSQL</div>
+        <div class="skill-chip"><span class="led"></span>MS SQL Server</div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <div class="skill-cat-label">CLOUD &amp; INFRA</div>
+      <div class="skill-row">
+        <div class="skill-chip"><span class="led"></span>AWS</div>
+        <div class="skill-chip"><span class="led"></span>Oracle Cloud</div>
+        <div class="skill-chip"><span class="led"></span>Docker</div>
+        <div class="skill-chip"><span class="led"></span>Kubernetes</div>
+        <div class="skill-chip"><span class="led"></span>CI/CD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">Trabajo reciente</div>
+    <h2 class="sec-title reveal">Despliegues</h2>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-top">
+          <span class="project-name">CMC Ebenezer</span>
+          <span class="tag">v1.0 · DEPLOYED</span>
+        </div>
+        <p class="project-desc">
+          Sistema de gestión clínica full-stack para un centro médico real: módulos de
+          citas, consultas, facturación y seguros, adaptados al sistema dominicano
+          (ARS, ITBIS).
+        </p>
+        <div class="stack-row">
+          <span class="stack-pill">React</span>
+          <span class="stack-pill">Vite</span>
+          <span class="stack-pill">Supabase</span>
+          <span class="stack-pill">PostgreSQL</span>
+        </div>
+      </div>
+      <a href="#" class="project-link">Ver demo →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-top">
+          <span class="project-name">Inversiones RJBAEZ</span>
+          <span class="tag" style="background:rgba(62,139,255,0.1); color:var(--blue); border-color:rgba(62,139,255,0.3);">PRIVADO · CASO DE ESTUDIO</span>
+        </div>
+        <p class="project-desc">
+          Sistema de gestión de préstamos: API backend en .NET 8 con autenticación
+          (Google Firebase, JWT, API Key), gestión de clientes, préstamos y pagos, y
+          cálculo de cuotas en PL/SQL (paquete <code>PKG_PRESTAMOS</code>). Incluye
+          también aplicación web y app móvil para el cliente final.
+        </p>
+        <div class="stack-row">
+          <span class="stack-pill">.NET 8 · ASP.NET Core</span>
+          <span class="stack-pill">Dapper</span>
+          <span class="stack-pill">Oracle · PL/SQL</span>
+          <span class="stack-pill">JWT · Firebase Auth</span>
+          <span class="stack-pill">Serilog</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="more-note">// agrega aquí tus próximos proyectos a medida que los despliegues</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Contacto</div>
+      <h2 class="sec-title" style="margin-bottom:18px;">Hablemos</h2>
+      <p>Disponible para proyectos independientes y oportunidades de backend. Escríbeme y conversamos.</p>
+      <div class="social-list">
+        <a class="social-item" href="https://www.linkedin.com/in/renny-joel-báez-lópez-1622b62a0/" target="_blank">
+          <span class="ic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9h4v11H4V9zm2-6a2 2 0 110 4 2 2 0 010-4zM10 9h3.8v1.7h.05c.5-1 1.8-2 3.7-2 4 0 4.45 2.6 4.45 6V20h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20h-4V9z" fill="#8AA0C2"/></svg>
+          </span>
+          linkedin.com/in/renny-joel-báez-lópez
+        </a>
+        <a class="social-item" href="https://github.com/Renny47" target="_blank">
+          <span class="ic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.76 1.03a9.6 9.6 0 015.02 0c1.92-1.3 2.76-1.03 2.76-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.35 4.69-4.58 4.93.36.31.68.92.68 1.85v2.75c0 .26.18.57.69.48A10 10 0 0012 2z" fill="#8AA0C2"/></svg>
+          </span>
+          github.com/Renny47
+        </a>
+        <a class="social-item" href="mailto:rennybaez47@gmail.com">
+          <span class="ic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5zm2 2v.01L12 12l7-4.99V7H5zm14 2.24l-6.45 4.6a1 1 0 01-1.1 0L5 9.24V17h14V9.24z" fill="#8AA0C2"/></svg>
+          </span>
+          rennybaez47@gmail.com
+        </a>
+        <a class="social-item" href="tel:+18098866689">
+          <span class="ic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.5 2.4.8 3.7.9.6 0 1 .5 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.3 2.6.9 3.7.1.4 0 .8-.2 1.1l-2.2 2z" fill="#8AA0C2"/></svg>
+          </span>
+          809-886-6689
+        </a>
+      </div>
+    </div>
+
+    <form class="console-form reveal" id="contactForm">
+      <div class="field">
+        <label>NOMBRE</label>
+        <input type="text" id="f-name" placeholder="Tu nombre" required>
+      </div>
+      <div class="field">
+        <label>EMAIL</label>
+        <input type="email" id="f-email" placeholder="tu@email.com" required>
+      </div>
+      <div class="field">
+        <label>ASUNTO</label>
+        <input type="text" id="f-subject" placeholder="¿En qué puedo ayudarte?">
+      </div>
+      <div class="field">
+        <label>MENSAJE</label>
+        <textarea id="f-message" placeholder="Escribe tu mensaje..." required></textarea>
+      </div>
+      <button class="submit-btn" type="submit">$ send_message</button>
+      <p class="form-note">// al enviar se abrirá tu app de correo con el mensaje listo para mandar a rennybaez47@gmail.com</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Diseñado y construido por Renny Joel Báez López · <span id="year"></span>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // contact form -> mailto
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('f-name').value;
+    const email = document.getElementById('f-email').value;
+    const subject = document.getElementById('f-subject').value || 'Contacto desde el portafolio';
+    const message = document.getElementById('f-message').value;
+    const body = `Nombre: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = `mailto:rennybaez47@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+
+  // boot sequence console animation
+  const bootLines = [
+    {t:'$ whoami', cls:'prompt'},
+    {t:'> backend_specialist', cls:''},
+    {t:'', cls:''},
+    {t:'$ stack --list', cls:'prompt'},
+    {t:'<span class="ok">✓</span> Java 8 / 11 / 17', cls:''},
+    {t:'<span class="ok">✓</span> Spring Boot · Spring Security', cls:''},
+    {t:'<span class="ok">✓</span> Oracle PL/SQL · ORDS', cls:''},
+    {t:'<span class="ok">✓</span> AWS · Kubernetes', cls:''},
+    {t:'', cls:''},
+    {t:'$ status', cls:'prompt'},
+    {t:'<span class="ok">online</span> · disponible para proyectos', cls:''},
+  ];
+
+  const consoleEl = document.getElementById('bootConsole');
+  let i = 0;
+  function typeNext(){
+    if(i >= bootLines.length){
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      consoleEl.appendChild(caret);
+      return;
+    }
+    const div = document.createElement('div');
+    div.className = 'line ' + bootLines[i].cls;
+    div.innerHTML = bootLines[i].t || '&nbsp;';
+    div.style.animationDelay = '0s';
+    consoleEl.appendChild(div);
+    i++;
+    setTimeout(typeNext, bootLines[i-1].t === '' ? 120 : 260);
+  }
+  typeNext();
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
